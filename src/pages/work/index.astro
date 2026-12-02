@@ -12,12 +12,13 @@ const pages: Record<string, string> = {
   'work-cissp': '/work/cissp-masterclass-ads/',
   'work-advertima': '/work/advertima-audience-ai/',
   'work-fitrise': '/work/fitrise-stadium-intro/',
+  'work-bundr': '/work/bundr-app-teaser/',
 };
-const order = ['work-cissp', 'work-advertima', 'work-fitrise', 'work-cat', 'work-liveshops', 'work-review', 'work-formats'];
+const order = ['work-cissp', 'work-advertima', 'work-fitrise', 'work-bundr', 'work-cat', 'work-liveshops', 'work-review', 'work-formats'];
 const W = Object.fromEntries(works.map((w) => [w.id, w]));
 const privateMail = `mailto:${person.email}?subject=${encodeURIComponent('Private reel request')}`;
 ---
-<Pearl title="Work — Toli Herasymenko, motion designer & video editor" description="Selected work: product ads for Destination Certification, an AI explainer for Advertima, a stadium LED intro for Fitrise, an app splash for Liveshops — loops, roles, formats and case studies.">
+<Pearl title="Work — Toli Herasymenko, motion designer & video editor" description="Selected work: product ads for Destination Certification, an AI explainer for Advertima, a stadium LED intro for Fitrise, an app teaser for Bundr, an app splash for Liveshops — loops, roles, formats and case studies.">
   <main id="main">
     <section class="hero section" aria-labelledby="work-page-title">
       <p class="wrap crumbs"><span><a href="/">{person.name}</a></span><span>{workIntro.label}</span></p>

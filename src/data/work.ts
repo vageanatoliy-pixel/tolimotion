@@ -40,6 +40,18 @@ export type Work = {
 
 export const works: Work[] = [
   {
+    id: 'work-bundr', client: 'Bundr', title: 'App teaser for a running app',
+    line: 'Twenty seconds through a Dutch running app on a 3D phone: map tiles, the runs feed, badges, the ranking and the share card — one Dutch line per screen.',
+    role: 'Motion design · 3D phone · sound', meta: '20 s · 9:16 · 2026',
+    loop: 'bundr-feed', ratio: '9 / 16', span: 'md', href: '/work/bundr-app-teaser/', cta: 'Case study', status: 'ask',
+    alt: 'Three scenes of the Bundr teaser side by side.',
+    trio: [
+      { loop: 'bundr-feed', label: 'Feed', alt: 'Bundr teaser: the Activiteiten feed scrolls through friends’ runs under the caption “Volg elkaars runs”.' },
+      { loop: 'bundr-ranking', label: 'Ranking', alt: 'Bundr teaser: the ranking position counts up from 145 to 2 under the caption “Klim in de ranking”.' },
+      { loop: 'bundr-share', label: 'Share', alt: 'Bundr teaser: a share card with a runner’s photo and stats, then the orange end screen with the Bundr logo and www.ik-bundr.nl.' },
+    ],
+  },
+  {
     id: 'work-cissp', client: 'Destination Certification', title: 'CISSP MasterClass ads',
     line: 'Two ads that show the course working instead of listing features — then land on the pass rate.',
     role: 'Storyboard · design · motion · sound', meta: '37 s + 21 s · 16:9, 1:1, 9:16 · 2026',

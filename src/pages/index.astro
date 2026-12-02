@@ -144,6 +144,7 @@ const privateMail = `mailto:${person.email}?subject=${encodeURIComponent('Privat
 
         <!-- smaller pieces: product UI and app motion first, they are what the services sell -->
         <div class="cards">
+          <WorkCard w={W['work-bundr']} href={W['work-bundr'].href} cta={W['work-bundr'].cta} anchor={false} />
           {['work-cat', 'work-liveshops', 'work-review', 'work-formats'].map((id) => <WorkCard w={W[id]} />)}
         </div>
 

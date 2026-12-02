@@ -235,6 +235,8 @@ a:hover > .arr, button:hover > .arr { transform: translateX(4px); }
   width: min(100%, calc((100vh - 48px) * 16 / 9)); width: min(100%, calc((100svh - 48px) * 16 / 9)); margin-inline: auto;
   background: #0b0b12; box-shadow: var(--shadow-media);
 }
+/* a vertical (9:16) film: as tall as the screen allows */
+.film--tall { --ratio: 9 / 16; width: min(100%, calc((100vh - 120px) * 9 / 16)); width: min(100%, calc((100svh - 120px) * 9 / 16)); }
 .film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film img { z-index: 1; }
 .film__btn { z-index: 2; }
@@ -317,6 +319,27 @@ html:not(.js) .film__btn, html:not(.js) [data-play], html:not(.js) [data-copy], 
 .duo { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr); gap: clamp(20px, 4vw, 76px); align-items: center; }
 .duo .loop { max-width: min(23vw, calc((100vh - 120px) * 9 / 16)); min-width: 220px; }
 .phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 28px); }
+/* case hero for a vertical film: text on the left, the 9:16 film on the right, whole film on one screen */
+.tallhero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(28px, 5vw, 96px); align-items: start; }
+.tallhero__text { display: grid; gap: clamp(26px, 2.6vw, 48px); }
+.tallhero__text .h-hero { font-size: clamp(40px, calc(var(--u) * 5), 96px); }
+.tallhero__text .t-lead { max-width: 26em; font-size: clamp(18px, 1.55vw, 28px); line-height: 1.38; }
+.tallhero__text .facts > div { padding-block: clamp(9px, 0.9vw, 16px); }
+.tallhero__film { justify-items: center; position: sticky; top: clamp(84px, 7vw, 120px); }
+.tallhero__film .film--tall { width: min(100%, calc((100vh - 230px) * 9 / 16)); width: min(100%, calc((100svh - 230px) * 9 / 16)); }
+.film--tall .film__chip { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }   /* no room beside the play button on a narrow film; still read out */
+.tallhero__film figcaption { padding-left: 0; justify-content: center; text-align: center; }
+.case-hero--tall { margin-bottom: var(--gap-l); }
+/* six vertical scenes in one row */
+.phones--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.3vw, 22px); }
+.phones--6 .phone { font-size: var(--fs-small); gap: 0.55em; }
+.phones--6 .phone p { line-height: 1.5; color: var(--ink-70); }
+.phones--6 .phone .n { min-height: 0; }
+.phones--6 .phone .phone__en { color: var(--muted); margin-top: -0.35em; }
+.phones--6 .phone .phone__t { font-size: clamp(16px, 1.25vw, 22px); }
+@media (max-width: 1100px) { .phones--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; } }
+@media (max-width: 860px) { .tallhero { grid-template-columns: 1fr; } .tallhero__film { position: static; } .tallhero__film .film--tall { width: min(100%, 420px); } }
+@media (max-width: 560px) { .phones--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .phone { display: grid; gap: 0.7em; align-content: start; }
 .phone img.shot { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--radius-s); box-shadow: var(--shadow-media); background: #0b0b12; }
 .phone .n { display: flex; align-items: center; gap: 0.7em; min-height: 1.95em; font-size: var(--fs-small); color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 0.3em; }

@@ -1,0 +1,62 @@
+---
+/* Case page: Bundr app teaser (Ulrich Heidstra) — the 20 s vertical film with sound and its six scenes as loops.
+   Copy: src/data/cases.ts. Files: /public/work/bundr/ (film + still), /public/loops/bundr-*.mp4 + .jpg. */
+import Pearl from '../../layouts/Pearl.astro';
+import Loop from '../../components/pearl/Loop.astro';
+import Film from '../../components/pearl/Film.astro';
+import Stage from '../../components/pearl/Stage.astro';
+import Facts from '../../components/pearl/Facts.astro';
+import Features from '../../components/pearl/Features.astro';
+import CaseEnd from '../../components/pearl/CaseEnd.astro';
+import { bundr, bundrFacts, bundrScenes } from '../../data/cases';
+const S = bundr.scenes;
+const D = bundr.download;
+const DL = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M2.5 13.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Pearl title={bundr.seoTitle} description={bundr.description}>
+  <main id="main">
+    <section class="hero section case-hero case-hero--tall" aria-labelledby="case-title">
+      <p class="wrap crumbs"><span><a href="/#work">← All work</a></span><span>{bundr.label}</span></p>
+      <div class="wrap tallhero">
+        <div class="tallhero__text">
+          <h1 class="h-hero" id="case-title">{bundr.title}</h1>
+          <p class="t-lead">{bundr.lead}</p>
+          <div class="hero__cta">
+            <button class="pill pill--solid pill--lg" type="button" data-play="bundr-film"><span class="tri" aria-hidden="true"></span>{bundr.film.chip}</button>
+            <a class="pill pill--white pill--lg dl" href={D.src} download={D.file}><Fragment set:html={DL} />{D.label} <small>{D.size}</small><span class="sr-only">: the Bundr teaser, {D.note}</span></a>
+          </div>
+          <Facts rows={bundrFacts} />
+        </div>
+        <figure class="media tallhero__film">
+          <Film id="bundr-film" src={bundr.film.src} poster={bundr.film.poster} title="Bundr app teaser" chip={bundr.film.chip} tall eager />
+          <figcaption><b>9:16</b><span>Reels · Stories · TikTok</span><span>{bundr.film.note}</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section case" id="scenes" aria-labelledby="scenes-title">
+      <div class="block indent reveal">
+        <Stage>{S.label}</Stage>
+        <h2 class="h-xl" id="scenes-title">{S.title}</h2>
+        <p class="note">{S.lead}</p>
+      </div>
+      <ul class="phones phones--6 reveal">
+        {bundrScenes.map((s) => (
+          <li class="phone" id={s.id} data-loop-host>
+            <Loop name={s.loop} alt={s.alt} ratio="9 / 16" />
+            <p class="n">{s.n}</p>
+            <h3 class="phone__t" lang="nl">{s.line}</h3>
+            <p class="phone__en">{s.en}</p>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wrap section" aria-label="How it was made">
+      <Features items={bundr.notes} class="reveal" />
+    </section>
+
+    <CaseEnd ask={bundr.ask} subject={bundr.subject} next={{ href: '/work/fitrise-stadium-intro/', client: 'Fitrise', title: 'Stadium LED intro', loop: 'fitrise-led-flashy', alt: 'Fitrise LED ribbon: bold words punch across a navy strip, a yellow bar sweeps and the Fitrise logo resolves.' }} />
+  </main>
+</Pearl>

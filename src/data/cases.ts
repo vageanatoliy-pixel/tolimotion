@@ -1,6 +1,6 @@
 /* Case-study content, shared by the home page and the case pages (/work/cissp-masterclass-ads/,
-   /work/fitrise-stadium-intro/). Moved here from the case pages' frontmatter on 2026-11-21 so the text
-   lives in one place. Edit copy here, not in the pages. Files live in /public/work/cissp/ and /public/work/fitrise/. */
+   /work/fitrise-stadium-intro/, /work/bundr-app-teaser/). Moved here from the case pages' frontmatter on 2026-11-21 so the text
+   lives in one place. Edit copy here, not in the pages. Files live in /public/work/cissp/, /public/work/fitrise/ and /public/work/bundr/. */
 import { ad1, ad2, type Board } from './cissp-storyboard';
 
 /* ======================= CISSP MasterClass ads (Destination Certification) ======================= */
@@ -174,4 +174,53 @@ export const fitrise = {
   },
   ask: 'Need a screen intro, a logo animation or a reel system?',
   subject: 'Project like the Fitrise intro',
+};
+
+/* ======================= Bundr: app teaser (Ulrich Heidstra) ======================= */
+type Scene = { id: string; n: string; line: string; en: string; text: string; loop: string; alt: string };
+export const bundrScenes: Scene[] = [
+  { id: 'route', n: '01', line: 'Loop je rondje', en: 'Run your lap',
+    text: 'The route draws itself over the map, then the camera pulls back and the map becomes the phone screen.',
+    loop: 'bundr-route', alt: 'An orange route line draws itself across a light street map under the caption “Loop je rondje”.' },
+  { id: 'bunders', n: '02', line: 'Ontdek nieuwe bunders', en: 'Discover new bunders',
+    text: 'The tiles of the map you ran through fill in orange: 23 new, 145 found before.',
+    loop: 'bundr-bunders', alt: 'On the phone, map tiles along a run fill in orange one by one; a legend counts 23 new and 145 earlier tiles.' },
+  { id: 'feed', n: '03', line: 'Volg elkaars runs', en: 'Follow each other’s runs',
+    text: 'A teal wipe opens the activity feed, which scrolls through friends’ runs with distance, time, pace and comments.',
+    loop: 'bundr-feed', alt: 'The Activiteiten feed scrolls on the phone: run cards with a route map, distance, duration, pace, likes and comments.' },
+  { id: 'badges', n: '04', line: 'Verdien badges', en: 'Earn badges',
+    text: 'The badge list scrolls on to a secret badge, and a sheet slides up to reveal it.',
+    loop: 'bundr-badges', alt: 'The Badges screen scrolls to secret badges, then a sheet slides up showing the unlocked badge “Rondje rond”.' },
+  { id: 'ranking', n: '05', line: 'Klim in de ranking', en: 'Climb the ranking',
+    text: 'Your place in the national ranking counts up from #145 to #2, and the top three line up on the podium.',
+    loop: 'bundr-ranking', alt: 'The Ranking screen: the position number counts from 145 to 2, with XP totals and a top-three podium below.' },
+  { id: 'share', n: '06', line: 'Deel je run', en: 'Share your run',
+    text: 'The share card with photo, route and stats lands, then the screen turns orange for the logo and the website.',
+    loop: 'bundr-share', alt: 'A share card with a runner’s photo, the route and stats, then an orange end screen with the Bundr logo and www.ik-bundr.nl.' },
+];
+export const bundrFacts: [string, string][] = [
+  ['Client', 'Bundr'],
+  ['Product', 'Running app (Dutch)'],
+  ['Format', '9:16 · 1080 × 1920'],
+  ['Length', '20 s · 25 fps'],
+  ['Role', 'Motion design, 3D phone, sound'],
+  ['Year', '2026'],
+];
+
+export const bundr = {
+  label: 'Case · App teaser',
+  title: 'A 20-second teaser for a running app.',
+  seoTitle: 'Bundr app teaser — Toli Herasymenko',
+  description: 'A 20-second vertical teaser for Bundr, a Dutch running app: six app screens on a 3D phone, one camera move, Dutch captions, music and sound design.',
+  lead: 'Teaser for Bundr, a Dutch running app: your runs fill in tiles on the map, friends follow each other’s runs, earn badges and climb a ranking. The video walks through the app in the order a runner meets it — one short Dutch line per screen — and ends on the logo and the website.',
+  film: { src: '/work/bundr/teaser-9x16.mp4', poster: '/work/bundr/teaser-9x16.jpg', chip: 'Watch the teaser · 0:20', note: '20 s · sound on' },
+  download: { src: '/work/bundr/Bundr_Teaser_1080x1920.mp4', file: 'Bundr_Teaser_1080x1920_25fps.mp4', label: 'Download MP4', size: '23.7 MB', note: '1080 × 1920 · 25 fps · with sound' },
+  scenes: { label: 'Six screens', title: 'One line per screen.', lead: 'Each scene is one feature of the app and one short Dutch line, timed to the music.' },
+  notes: [
+    ['Real screens, sharp', 'Every screen comes from the app’s own clickable prototype, captured as vector files, so text and UI stay crisp when the camera pushes in. Long lists are captured in full and really scroll.'],
+    ['A 3D phone, one camera', 'The phone is a Cinema 4D model with a moving glare on the glass. One 3D camera pushes in and pulls back between the screens, so the six scenes play as one take.'],
+    ['Cut to the beat', 'The music is edited to exactly 20 seconds with its own start and ending. Whooshes, pops and clicks land on every move, tile and caption.'],
+  ] as [string, string][],
+  ask: 'Launching an app and need a short teaser for it?',
+  subject: 'Project like the Bundr teaser',
 };
