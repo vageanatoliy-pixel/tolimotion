@@ -52,6 +52,13 @@ export const works: Work[] = [
     ],
   },
   {
+    id: 'work-buff', client: 'BUFF · creative test', title: 'Intel Gamer Days promo',
+    line: 'One player climbs the UK leaderboard from #27 to #1 and the winning row turns into the prize. Motion design, 3D and three generated shots, shown step by step.',
+    role: 'Storyboard · motion design · 3D · AI shots · sound', meta: '31 s · 16:9 · 2026',
+    loop: 'buff-climb', ratio: '16 / 9', span: 'md', href: '/work/buff-intel-gamer-days/', cta: 'Case study', status: 'ask',
+    alt: 'BUFF promo: the lime YOU row climbs the UK leaderboard from rank 27 to rank 1 while the points roll, then Reach #1 lands.',
+  },
+  {
     id: 'work-cissp', client: 'Destination Certification', title: 'CISSP MasterClass ads',
     line: 'Two ads that show the course working instead of listing features — then land on the pass rate.',
     role: 'Storyboard · design · motion · sound', meta: '37 s + 21 s · 16:9, 1:1, 9:16 · 2026',

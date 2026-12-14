@@ -224,3 +224,120 @@ export const bundr = {
   ask: 'Launching an app and need a short teaser for it?',
   subject: 'Project like the Bundr teaser',
 };
+
+/* ---------- BUFF · Intel Gamer Days promo (creative test) ----------
+   Text follows the production note in ~/Documents/buff-test/production-note-draft.md. */
+export type BuffTile = { kind: 'still' | 'loop'; file: string; label: string; text: string; alt: string; half?: boolean };
+export type BuffRow = { id: string; num?: string; title: string; text: string; tiles: BuffTile[] };
+
+export const buffFacts: [string, string][] = [
+  ['Type', 'Creative test, archived campaign'],
+  ['Made for', 'BUFF'],
+  ['Format', '16:9 · 1920 × 1080'],
+  ['Length', '31 s · 24 fps'],
+  ['Role', 'Storyboard, motion design, 3D, AI shots, sound design'],
+  ['Time', 'About three days'],
+  ['Year', '2026'],
+];
+
+export const buffBoards: [string, string][] = [
+  ['board-01', 'Storyboard frame 1: the player at his desk in a purple room, with the line Play Valorant.'],
+  ['board-04', 'Storyboard frame 4: the lime YOU row at rank 27 with 1.275 points under Earn points.'],
+  ['board-06', 'Storyboard frame 6: the UK leaderboard with the laptop as the reward for rank 1.'],
+  ['board-08', 'Storyboard frame 8: Reach #1, the YOU row on top with 9.121 points.'],
+  ['board-11', 'Storyboard frame 11: Win Big, the MSI laptop on blue with confetti.'],
+  ['board-12', 'Storyboard frame 12: the end card with the three lines, the BUFF coin and the logos.'],
+];
+
+/* Generated shots: tiles stand in the order the work went. */
+export const buffShots: BuffRow[] = [
+  { id: 'desk', num: '0:00–0:03', title: 'The player at the desk',
+    text: 'A human opening without a shoot. The stills were generated first, then each one became the first frame of a generated video. The monitor was generated as a green screen, and the gameplay was tracked and keyed into it in After Effects.',
+    tiles: [
+      { kind: 'still', file: 'still-desk-wide', label: 'Generated still, wide', text: 'Seedream 5.0 Pro', alt: 'Generated still: a player with headphones leans back in a chair in a purple room, the monitor is plain green.' },
+      { kind: 'still', file: 'still-desk-close', label: 'Generated still, close', text: 'Seedream 5.0 Pro', alt: 'Generated still: the same player from behind, closer, in front of the green monitor.' },
+      { kind: 'loop', file: 'buff-3d-desk', label: '3D mock-up', text: 'Blender. It set the camera move', alt: 'Grey 3D mock-up of the same room: a simple figure in a chair, a desk and a monitor, first wide, then close.' },
+      { kind: 'loop', file: 'buff-gen-desk', label: 'Generated video', text: 'Seedance 2.0 Fast', half: true, alt: 'Generated video: the player sits back, then sits up, takes the mouse and plays in front of the green monitor.' },
+      { kind: 'loop', file: 'buff-film-desk', label: 'In the film', text: 'Gameplay, titles and coin added in After Effects', half: true, alt: 'The finished opening: gameplay on the monitor, the lines Play Valorant, Earn points, Win big and a flying BUFF coin.' },
+    ] },
+  { id: 'win', num: '0:18–0:21', title: 'The win reaction',
+    text: 'Two stills, a calm face and a smile, gave the shot a controlled start and end. The pause before the smile was shortened so the reaction lands on the music. Extra green and blue light was added in After Effects.',
+    tiles: [
+      { kind: 'loop', file: 'buff-3d-win', label: '3D mock-up', text: 'Blender. Camera angle and the change of expression', alt: 'Grey 3D mock-up: a simple figure with headphones looks at the monitor and starts to smile.' },
+      { kind: 'still', file: 'still-win-calm', label: 'First frame', text: 'Seedream 5.0 Pro', alt: 'Generated still: the player looks at the monitor with a calm face.' },
+      { kind: 'still', file: 'still-win-smile', label: 'Last frame', text: 'Seedream 5.0 Pro', alt: 'Generated still: the same player with a wide smile.' },
+      { kind: 'loop', file: 'buff-gen-win', label: 'Generated video', text: 'Kling 4.0, from the first to the last frame', half: true, alt: 'Generated video: the calm face turns into surprise and then a wide smile.' },
+      { kind: 'loop', file: 'buff-film-win', label: 'In the film', text: 'Rank row, confetti and light added in After Effects', half: true, alt: 'The finished shot: the lime #1 YOU row glows next to the smiling player, confetti falls.' },
+    ] },
+  { id: 'ribbon', num: '0:21–0:23', title: 'The light that becomes the prize',
+    text: 'The #1 row turns into a ribbon of light that opens the laptop. It started as two simple graphic frames, a lime bar and a blue glow. The light was generated on black and layered into the scene.',
+    tiles: [
+      { kind: 'still', file: 'still-ribbon-first', label: 'First frame', text: 'Plain graphic', half: true, alt: 'A glowing lime bar on black.' },
+      { kind: 'still', file: 'still-ribbon-last', label: 'Last frame', text: 'Plain graphic', half: true, alt: 'A blue glow with small confetti squares on black.' },
+      { kind: 'loop', file: 'buff-gen-ribbon', label: 'Generated video', text: 'Seedance 2.0 Fast, from the first to the last frame', half: true, alt: 'Generated video: the lime bar stretches into a ribbon of light that curls into a blue spiral.' },
+      { kind: 'loop', file: 'buff-film-ribbon', label: 'In the film', text: 'Rank row, laptop and confetti are separate layers', half: true, alt: 'The finished shot: the ribbon leaves the #1 YOU row and wraps around the dark laptop on blue.' },
+    ] },
+];
+
+export const buffModels: BuffRow[] = [
+  { id: 'laptop', num: 'Blender', title: 'The laptop',
+    text: 'The MSI Sword 16 HX, modelled from the product photos. The model opens inside the light, then switches to the real product photo for the prize frame, so the product stays accurate.',
+    tiles: [
+      { kind: 'loop', file: 'buff-3d-laptop', label: 'Model', text: 'Opening and turning', half: true, alt: 'Grey 3D model of the MSI laptop opens and turns to the camera.' },
+      { kind: 'loop', file: 'buff-film-laptop', label: 'In the film', text: 'Opens in the light, then the screen lights up', half: true, alt: 'In the film the dark laptop opens inside the ribbon of light, then lights up as the product photo next to Win Big.' },
+    ] },
+  { id: 'portal', num: 'Blender', title: 'The confetti portal',
+    text: 'Real 3D confetti that draws the Intel Gamer Days spiral behind the laptop.',
+    tiles: [
+      { kind: 'loop', file: 'buff-3d-portal', label: 'Model', text: 'One square spiral, drawn from nothing', half: true, alt: 'Grey 3D confetti gathers into a square spiral, then the camera dives into it.' },
+      { kind: 'loop', file: 'buff-prize', label: 'In the film', text: 'Behind the prize frame', half: true, alt: 'Prize frame: Win Big, the MSI laptop and blue confetti that builds a square portal in the corner.' },
+    ] },
+  { id: 'coin', num: 'Cinema 4D', title: 'The BUFF coin',
+    text: 'Modelled from BUFF’s coin artwork. The same coin is used for the flying points and for the end card.',
+    tiles: [
+      { kind: 'loop', file: 'buff-3d-coin', label: 'Model', text: 'Cinema 4D and Redshift', half: true, alt: 'Grey 3D coin with the BUFF symbol and One Buff on the rim turns slowly.' },
+      { kind: 'loop', file: 'buff-end', label: 'In the film', text: 'End card', half: true, alt: 'End card: Play Valorant. Earn points. Win big. The pastel BUFF coin turns next to the text, logos below.' },
+    ] },
+];
+
+export const buff = {
+  label: 'Case · Creative test',
+  title: 'From #27 to #1 in 31 seconds.',
+  seoTitle: 'BUFF Intel Gamer Days promo — Toli Herasymenko',
+  description: 'A 31-second promo for BUFF, made as a creative test: leaderboard motion design in After Effects, 3D in Blender and Cinema 4D, and three AI-generated shots, shown step by step.',
+  lead: 'A promo for BUFF, the app that rewards gamers with points, made as a creative test on the archived Intel Gamer Days 2024 campaign. One player climbs the UK leaderboard, and the winning row turns into the prize. This page shows how it was made: motion design, generated shots and 3D.',
+  film: { src: '/work/buff/promo-16x9.mp4', poster: '/work/buff/promo-16x9.jpg', chip: 'Watch the film · 0:31', note: '31 s · sound on' },
+  board: { label: 'Storyboard', title: 'Designed in Figma.', lead: 'Twelve scenes, built on BUFF’s brand kit and interface files. Six of the frames.' },
+  motion: {
+    label: 'Motion design', title: 'The climb is the main sequence.',
+    lead: 'The points roll, the ranks change and the coin hits push the board. It is built from separate layers in After Effects with keyframes and expressions. There is no generative video in it.',
+    main: { file: 'buff-climb', label: '0:10–0:18', text: 'From #27 to #1', alt: 'The lime YOU row climbs the UK leaderboard from rank 27 to rank 1 while the points roll up to 9.121, then Reach #1 lands.' },
+    pair: [
+      { file: 'buff-points', label: 'Points counter', text: 'Coins land in the row and the number rolls', alt: 'BUFF coins fly into the YOU row and the points roll up to 1.275.' },
+      { file: 'buff-app', label: 'BUFF app window', text: 'The challenge, from BUFF’s interface files', alt: 'Coins fly into the BUFF challenge window under the line Every match counts.' },
+    ],
+  },
+  ai: { label: 'Generative AI', title: 'Three generated shots.', lead: 'Only the player, the room and the ribbon of light are generated. The interface, text, logos and laptop are separate layers. The player is fictional.' },
+  models: { label: '3D', title: 'Three models.', lead: 'Each model without colour, next to the same thing in the film. The room mock-ups are shown with the generated shots above.' },
+  decisions: [
+    ['One row carries the film', 'One player and one row from start to end. The #1 row turns into light, and the light opens the laptop.'],
+    ['Points are coins', 'Points are shown as BUFF coins, so it is clear what moves the player up.'],
+    ['Clear without sound', '“Play Valorant. Earn Points. Win Big.” is on screen within the first three seconds and returns on the end card.'],
+    ['Timed to the music', 'The laptop lights up on the biggest hit of the track.'],
+    ['An honest prize line', 'It says that the top player on the UK leaderboard wins. Nothing suggests that everybody does.'],
+    ['Illustrative data', 'Nicknames, ranks and points were made up for the film.'],
+  ] as [string, string][],
+  credits: [
+    ['Storyboard, design', 'Figma'],
+    ['Edit, animation, compositing, sound placement', 'After Effects'],
+    ['3D', 'Blender, Cinema 4D with Redshift'],
+    ['AI images', 'Seedream 5.0 Pro'],
+    ['AI video', 'Seedance 2.0 Fast, Kling 4.0'],
+    ['AI assistant', 'Claude, under my direction: project organisation, file preparation and asset management'],
+    ['Music', '“We’re the Future” (Instrumental) by Peter Spacey, Johnny K and Sapir Shoval, licensed through Artlist'],
+    ['Gameplay', '“Omen Fastest Ace (Teleport Roll-out) Valorant Gameplay” by Red on YouTube, a stand-in for this test'],
+    ['Brand files', 'BUFF, Intel and MSI: interface, coins, logos, confetti artwork and product photos, supplied for the test'],
+  ] as [string, string][],
+  ask: 'Need motion design, 3D and AI shots in one film?',
+  subject: 'Project like the BUFF promo',
+};

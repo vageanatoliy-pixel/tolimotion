@@ -1,0 +1,115 @@
+---
+/* Case page: BUFF Intel Gamer Days promo (creative test) — the 31 s film with sound, then how it was made:
+   storyboard, motion design, generated shots and 3D, each next to its place in the film.
+   Copy: src/data/cases.ts. Files: /public/work/buff/ (film + stills), /public/loops/buff-*.mp4 + .jpg. */
+import Pearl from '../../layouts/Pearl.astro';
+import Loop from '../../components/pearl/Loop.astro';
+import Film from '../../components/pearl/Film.astro';
+import Stage from '../../components/pearl/Stage.astro';
+import Facts from '../../components/pearl/Facts.astro';
+import Features from '../../components/pearl/Features.astro';
+import CaseEnd from '../../components/pearl/CaseEnd.astro';
+import { buff, buffFacts, buffBoards, buffShots, buffModels } from '../../data/cases';
+const M = buff.motion;
+const groups = [
+  { id: 'ai', head: buff.ai, rows: buffShots },
+  { id: 'models', head: buff.models, rows: buffModels },
+];
+---
+<Pearl title={buff.seoTitle} description={buff.description}>
+  <main id="main">
+    <section class="hero section case-hero" aria-labelledby="case-title">
+      <p class="wrap crumbs"><span><a href="/#work">← All work</a></span><span>{buff.label}</span></p>
+      <div class="wrap hero__body">
+        <h1 class="h-hero indent" id="case-title">{buff.title}</h1>
+        <div class="case__intro indent">
+          <div class="block block--sub">
+            <p class="t-lead">{buff.lead}</p>
+            <div class="hero__cta">
+              <button class="pill pill--solid pill--lg" type="button" data-play="buff-film"><span class="tri" aria-hidden="true"></span>{buff.film.chip}</button>
+            </div>
+          </div>
+          <Facts rows={buffFacts} />
+        </div>
+      </div>
+      <div class="hero__media">
+        <Film id="buff-film" src={buff.film.src} poster={buff.film.poster} title="BUFF Intel Gamer Days promo" chip={buff.film.chip} eager />
+      </div>
+    </section>
+
+    <section class="wrap section case" id="storyboard" aria-labelledby="storyboard-title">
+      <div class="block indent reveal">
+        <Stage>{buff.board.label}</Stage>
+        <h2 class="h-xl" id="storyboard-title">{buff.board.title}</h2>
+        <p class="note">{buff.board.lead}</p>
+      </div>
+      <ul class="shots reveal">
+        {buffBoards.map(([f, alt]) => <li class="shot--still"><img class="still" src={`/work/buff/${f}.jpg`} alt={alt} width="960" height="540" loading="lazy" decoding="async" /></li>)}
+      </ul>
+    </section>
+
+    <section class="wrap section case" id="motion" aria-labelledby="motion-title">
+      <div class="block indent reveal">
+        <Stage>{M.label}</Stage>
+        <h2 class="h-xl" id="motion-title">{M.title}</h2>
+        <p class="note">{M.lead}</p>
+      </div>
+      <figure class="media reveal" data-loop-host>
+        <Loop name={M.main.file} alt={M.main.alt} class="loop--lg" />
+        <figcaption><b>{M.main.label}</b><span>{M.main.text}</span></figcaption>
+      </figure>
+      <ul class="shots reveal">
+        {M.pair.map((t) => (
+          <li class="shot--half" data-loop-host><Loop name={t.file} alt={t.alt} /><p><b>{t.label}</b>{' '}{t.text}</p></li>
+        ))}
+      </ul>
+    </section>
+
+    {groups.map((g) => (
+      <section class="wrap section case" id={g.id} aria-labelledby={`${g.id}-title`}>
+        <div class="block indent reveal">
+          <Stage>{g.head.label}</Stage>
+          <h2 class="h-xl" id={`${g.id}-title`}>{g.head.title}</h2>
+          <p class="note">{g.head.lead}</p>
+        </div>
+        {g.rows.map((r) => (
+          <Fragment>
+            <div class="block block--sub indent reveal" id={r.id}>
+              <Stage num={r.num} cap={false} />
+              <h3 class="h-l">{r.title}</h3>
+              <p class="note">{r.text}</p>
+            </div>
+            <ul class="shots reveal">
+              {r.tiles.map((t) => (
+                <li class={t.half ? 'shot--half' : t.kind === 'still' ? 'shot--still' : undefined} data-loop-host={t.kind === 'loop' ? '' : undefined}>
+                  {t.kind === 'loop'
+                    ? <Loop name={t.file} alt={t.alt} />
+                    : <img class="still" src={`/work/buff/${t.file}.jpg`} alt={t.alt} width="960" height="540" loading="lazy" decoding="async" />}
+                  <p><b>{t.label}</b>{' '}{t.text}</p>
+                </li>
+              ))}
+            </ul>
+          </Fragment>
+        ))}
+      </section>
+    ))}
+
+    <section class="wrap section case" id="decisions" aria-labelledby="decisions-title">
+      <div class="block indent reveal">
+        <Stage>Decisions</Stage>
+        <h2 class="h-xl" id="decisions-title">Why it looks this way.</h2>
+      </div>
+      <Features items={buff.decisions} class="reveal" />
+    </section>
+
+    <section class="wrap section case" id="credits" aria-labelledby="credits-title">
+      <div class="block indent reveal">
+        <Stage>Tools and credits</Stage>
+        <h2 class="h-xl" id="credits-title">What went into it.</h2>
+        <Facts rows={buff.credits} />
+      </div>
+    </section>
+
+    <CaseEnd ask={buff.ask} subject={buff.subject} next={{ href: '/work/cissp-masterclass-ads/', client: 'Destination Certification', title: 'CISSP MasterClass ads', loop: 'cissp-ad1-sort', alt: 'CISSP ad: a personal review guide re-sorts itself, pulling the weakest exam domains to the top while the background shifts from violet to coral.' }} />
+  </main>
+</Pearl>
