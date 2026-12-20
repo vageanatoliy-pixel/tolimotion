@@ -1,12 +1,12 @@
 ---
-/* /work/ — every piece as a card (case studies link to their pages, the rest to their block on the home page),
+/* /work/ — every piece as a card (case studies link to their pages; the rest are plain cards),
    the private-work notes and the brief. */
 import Pearl from '../../layouts/Pearl.astro';
 import Stage from '../../components/pearl/Stage.astro';
 import WorkCard from '../../components/pearl/WorkCard.astro';
 import Contact from '../../components/pearl/Contact.astro';
 import { person } from '../../data/site';
-import { works } from '../../data/work';
+import { works, workOrder } from '../../data/work';
 import { workIntro } from '../../data/home';
 const pages: Record<string, string> = {
   'work-cissp': '/work/cissp-masterclass-ads/',
@@ -15,7 +15,6 @@ const pages: Record<string, string> = {
   'work-bundr': '/work/bundr-app-teaser/',
   'work-buff': '/work/buff-intel-gamer-days/',
 };
-const order = ['work-cissp', 'work-advertima', 'work-fitrise', 'work-bundr', 'work-buff', 'work-cat', 'work-liveshops', 'work-review', 'work-formats'];
 const W = Object.fromEntries(works.map((w) => [w.id, w]));
 const privateMail = `mailto:${person.email}?subject=${encodeURIComponent('Private reel request')}`;
 ---
@@ -34,7 +33,7 @@ const privateMail = `mailto:${person.email}?subject=${encodeURIComponent('Privat
       <h2 class="sr-only" id="all-work">All work</h2>
       <div class="stack">
         <div class="cards">
-          {order.filter((id) => W[id]).map((id) => <WorkCard w={W[id]} href={pages[id]} cta={pages[id] ? 'Case study' : undefined} />)}
+          {workOrder.filter((id) => W[id]).map((id) => <WorkCard w={W[id]} href={pages[id]} cta={pages[id] ? 'Case study' : undefined} />)}
         </div>
         <div class="private reveal">
           {workIntro.privateWork.map(([t, d]) => (

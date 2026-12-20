@@ -86,7 +86,7 @@ films.forEach((film) => {
   });
   v.addEventListener('error', () => film.classList.remove('is-started'));
 });
-/* a button with data-play="<film id>" (e.g. "Watch the reel") brings that film to the middle of the screen and starts it */
+/* a button with data-play="<film id>" (the play buttons on the case pages) brings that film to the middle of the screen and starts it */
 document.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => {
   const film = document.getElementById(b.dataset.play || '');
   if (!film) return;

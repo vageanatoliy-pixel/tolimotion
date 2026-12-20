@@ -1,6 +1,7 @@
 /* Work shown on the home page. Loops live in /public/loops/<loop>.mp4 + .jpg (silent, 3–9 s).
    status: 'public' = already on the live site or Toli's own; 'ask' = client work Toli still has to clear
    before it goes live (it is in the local build so he can judge the layout). */
+import { fitCuts } from './cases';
 
 export type Clip = { loop: string; title: string; client: string; href: string; w: number; alt: string; fit?: 'cover' | 'contain'; pos?: string; status?: 'public' | 'ask' };
 
@@ -35,8 +36,12 @@ export type Work = {
   status: 'public' | 'ask';
   alt: string;
   trio?: { loop: string; label: string; alt: string }[];   // several vertical loops in one tile
+  strips?: { loop: string; alt: string }[];                // 16:3 LED loops stacked in one 16:9 tile
   film?: { src: string; poster: string; label: string };   // quick view with sound, opens in the film dialog
 };
+
+/* The order of all work: the home page grid (three in a row) and /work/. Case studies first. */
+export const workOrder = ['work-cissp', 'work-advertima', 'work-fitrise', 'work-bundr', 'work-buff', 'work-cat', 'work-liveshops', 'work-review', 'work-formats'];
 
 export const works: Work[] = [
   {
@@ -113,5 +118,6 @@ export const works: Work[] = [
     role: 'Storyboard · animation', meta: '15 s · 1440 × 270 · 2026',
     loop: 'fitrise-led-flashy', ratio: '16 / 3', span: 'full', fit: 'cover', href: '/work/fitrise-stadium-intro/', cta: 'Case study', status: 'public',
     alt: 'Fitrise LED ribbon: bold Dutch words punch across a navy strip, a yellow bar sweeps through, and the Fitrise logo resolves with its service list.',
+    strips: fitCuts.map((c) => ({ loop: c.loop, alt: c.alt })),   // the clean and the flashy cut, one above the other
   },
 ];

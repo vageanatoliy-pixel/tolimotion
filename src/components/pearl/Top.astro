@@ -7,8 +7,8 @@ interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const p = home ? '' : '/';
 const links = [
-  { href: `${p}#about`, label: 'About' },
   { href: `${p}#work`, label: 'Work' },
+  { href: `${p}#about`, label: 'About' },
   { href: `${p}#services`, label: 'Services' },
   { href: `${p}#process`, label: 'Process' },
   { href: `${p}#faq`, label: 'FAQ' },
