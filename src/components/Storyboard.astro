@@ -69,7 +69,7 @@ const ARROW = '<svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6H31" fil
   .sb-frame :global(.bg-tint) { fill: var(--sb-tint); }
   .sb-frame :global(.ui) { fill: var(--sb-tint); stroke: var(--sb-line); stroke-width: 1; }
   .sb-frame :global(.bg-tint ~ .ui), .sb-frame :global(.bg-tint ~ g .ui) { fill: #e4e4ec; }
-  .sb-frame :global(.card) { fill: var(--surface); stroke: var(--sb-line); stroke-width: 1; }
+  .sb-frame :global(.card) { fill: var(--surface); stroke: var(--sb-line); stroke-width: 1; transform: none; }   /* same class name as the site's white cards: no hover lift on a drawn shape */
   .sb-frame :global(.mid) { fill: var(--sb-mid); }
   .sb-frame :global(.dark) { fill: var(--muted); }
   .sb-frame :global(.ghost) { fill: none; stroke: var(--sb-mid); stroke-width: 1.2; stroke-dasharray: 3 3; }

@@ -512,7 +512,7 @@ a.card { display: grid; }
    The script sets html[data-reveal] only when it runs and motion is on, after marking what is already on
    screen; so without JS, with reduced motion or with the motion switch off nothing is ever hidden. */
 html[data-reveal] .reveal { transition: opacity 0.7s ease, transform 0.8s var(--ease); }
-html[data-reveal] .reveal:not(.is-in) { opacity: 0; transform: translateY(26px); }
+html[data-reveal] .reveal:not(.is-in) { opacity: 0; transform: translateY(26px); scroll-margin-top: 26px; }   /* a link to a block that has not risen in yet (a client chip → its card, → #brief) aims at the shifted box; the margin (= the rise) makes it land where a direct link does */
 
 /* ---------- narrower screens ---------- */
 @media (max-width: 1100px) {
